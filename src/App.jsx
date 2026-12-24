@@ -1,19 +1,11 @@
 import { useState, useContext } from "react";
-import {signal} from "@preact/signals-react";
-import { library } from "@fortawesome/fontawesome-svg-core";
-import {
-  faTrash,
-  faTrashAlt,
-  faMoon,
-  faSun,
-} from "@fortawesome/free-solid-svg-icons";
 import Header from "./components/Header";
 import Form from "./components/Form";
 import Todo from "./components/Todo";
 import Filter from "./components/Filter";
 import { ThemeContext } from "./context/ThemeContext";
 import "./App.css";
-library.add(faTrash, faTrashAlt, faSun, faMoon);
+import {signal} from "@preact/signals-react";
 
 export const todos = signal([
   { name: "Balancer le vélo", status: false, id: 1 },

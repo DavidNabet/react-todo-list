@@ -1,7 +1,6 @@
-import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+import {Trash2} from "lucide-react";
 const Todo = ({ todo, theme, id, handleCheck, handleRemove }) => {
-  console.log("Todo render");
   return (
     <div
       className="todos_wrapper"
@@ -32,7 +31,7 @@ const Todo = ({ todo, theme, id, handleCheck, handleRemove }) => {
         className={`on-trash ${todo.status === true ? "active" : ""}`}
         onClick={() => handleRemove(todo)}
       >
-        <FontAwesomeIcon icon="trash" />
+        <Trash2 />
       </span>
     </div>
   );
