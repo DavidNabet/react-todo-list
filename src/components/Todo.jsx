@@ -1,8 +1,8 @@
-import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+import {Trash2} from "lucide-react";
 import { removeTodo, updateTodo } from "../features/TodoSlice";
 import { useDispatch } from "react-redux";
-const Todo = ({ todo, copyTask, theme, id }) => {
+const Todo = ({ todo, theme, id }) => {
   const dispatch = useDispatch();
 
   // const updated = copyTask.filter((task) => {
@@ -48,7 +48,7 @@ const Todo = ({ todo, copyTask, theme, id }) => {
         className={`on-trash ${todo.status === true ? "active" : ""}`}
         onClick={handleRemove}
       >
-        <FontAwesomeIcon icon="trash" />
+        <Trash2 />
       </span>
     </div>
   );

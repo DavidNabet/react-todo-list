@@ -1,4 +1,3 @@
-import React from "react";
 
 const Form = ({ todoInput, setTodoInput, addTodo, theme }) => {
 	const handleSubmit = (e) => {

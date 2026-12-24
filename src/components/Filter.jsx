@@ -1,5 +1,3 @@
-import React from "react";
-
 const Filter = ({ searchFilter, theme, searchInput }) => {
   return (
     <>

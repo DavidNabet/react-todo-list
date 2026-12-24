@@ -1,11 +1,4 @@
 import { useState, useContext } from "react";
-import { library } from "@fortawesome/fontawesome-svg-core";
-import {
-  faTrash,
-  faTrashAlt,
-  faMoon,
-  faSun,
-} from "@fortawesome/free-solid-svg-icons";
 import Header from "./components/Header";
 import Form from "./components/Form";
 import Todo from "./components/Todo";
@@ -14,7 +7,6 @@ import { ThemeContext } from "./context/ThemeContext";
 import "./App.css";
 import { useDispatch, useSelector } from "react-redux";
 import { addTodo } from "./features/TodoSlice";
-library.add(faTrash, faTrashAlt, faSun, faMoon);
 
 function App() {
   const todos = useSelector((state) => state?.todos?.todos);

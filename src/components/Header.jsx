@@ -1,4 +1,4 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Moon, Sun } from "lucide-react";
 import useDimensions from "../utils/useDimensions";
 
 const Header = ({ theme, toggleTheme, isLight }) => {
@@ -9,9 +9,9 @@ const Header = ({ theme, toggleTheme, isLight }) => {
       return (
         <>
           {isLight ? (
-            <FontAwesomeIcon icon={["fas", "moon"]} />
+            <Moon />
           ) : (
-            <FontAwesomeIcon icon={["fas", "sun"]} />
+            <Sun />
           )}
         </>
       );

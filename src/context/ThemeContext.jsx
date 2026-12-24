@@ -1,7 +1,7 @@
-import React, { createContext, useState } from "react";
+import { createContext, useState } from "react";
 import { themes } from "../utils/themes";
 
-export const ThemeContext = createContext();
+export const ThemeContext = createContext(null);
 
 export const ThemeContextProvider = (props) => {
   const [isLight, setIsLight] = useState(true);
