@@ -1,6 +1,14 @@
 
 import {Trash2} from "lucide-react";
-const Todo = ({ todo, theme, id, handleCheck, handleRemove }) => {
+import { removeTodo, updateTodo } from "../features/TodoSlice";
+import { useDispatch } from "react-redux";
+const Todo = ({ todo, theme, id }) => {
+  const dispatch = useDispatch();
+  const handleRemove = () => {
+    if (todo.status) {
+      dispatch(removeTodo({ id }));
+    }
+  };
   return (
     <div
       className="todos_wrapper"
@@ -10,8 +18,9 @@ const Todo = ({ todo, theme, id, handleCheck, handleRemove }) => {
         type="checkbox"
         name={`todo-${id}`}
         id={`todo-${id}`}
-        checked={todo.status}
-        onChange={(e) => handleCheck(todo.id, e.target.checked)}
+        defaultChecked={todo.status}
+        onChange={() =>
+          dispatch(updateTodo({ status: !todo.status, id: todo.id }))}
       />
       <label
         htmlFor={`todo-${id}`}
@@ -29,7 +38,7 @@ const Todo = ({ todo, theme, id, handleCheck, handleRemove }) => {
           boxShadow: theme.boxShadow,
         }}
         className={`on-trash ${todo.status === true ? "active" : ""}`}
-        onClick={() => handleRemove(todo)}
+        onClick={handleRemove}
       >
         <Trash2 />
       </span>
