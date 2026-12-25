@@ -2,18 +2,20 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 // https://vitejs.dev/config/
-export default defineConfig(() => ({
+export default defineConfig({
   plugins: [react()],
-  esbuild: {
-    loader: "jsx"
-  },  
+  oxc: {
+    jsx: {
+      runtime: "classic"
+    }
+  },
   build: {
     outDir: "dist",
     emptyOutDir: true
   },
   optimizeDeps: {
-    esbuildOptions: {
+    rolldownOptions: {
       loader: { ".js": "jsx" },
     },
   },
-}));
+});
